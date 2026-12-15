@@ -1,0 +1,98 @@
+site_name: MAT RSD demo website/github
+site_description: mat test website
+repo_url: https://github.com/vibangonzales/mat-test
+nav:
+  - Home: index.md
+  - Collaboration Guide: collaboration.md
+  - Documents:
+    - Needs Assessment: needsassessment.md
+    - ConOps: conops.md
+    - System Requirements: syrs.md
+    - Requirements Traceability Matrix: rtm.md
+  - Downloads: downloads.md
+
+site_url: https://vibangonzales.github.io/mat-test
+
+use_directory_urls: false
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - content.status
+    - content.tooltips
+    - icons
+    - navigation.path
+    - navigation.top
+  custom_dir: overrides
+  icon:
+    repo: fontawesome/brands/github
+    admonition:
+      question: fontawesome/solid/comments
+  palette: 
+    - scheme: default
+      toggle:
+        icon: material/brightness-7 
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/pdf.css
+extra_javascript:
+  - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
+  - javascripts/tablesort.js
+plugins:
+  - search
+  - git-revision-date-localized:
+      type: date
+  - to-pdf:
+      author: "AASHTO / ITE / NEMA"
+      copyright: "CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      cover_logo: images/aashto-ite-nema.png
+      cover_subtitle: "https://ite-org.github.io/cwz"
+      enabled_if_env: EXPORT_PDF
+      output_path: pdf/document.pdf
+      ordered_chapter_level: 0
+      verbose: false
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - meta
+  - footnotes
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+      use_pygments: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      auto_append:
+        - resources/glossary.md
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+extra:
+  search:
+    highlight: true
+  hide:
+    - title
+  version:
+    provider: mike
+    alias: true
+    default: latest
